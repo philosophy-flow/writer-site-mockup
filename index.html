@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Writer's site mockup</title>
+<meta name="claude:search" content="Clickable mockup of a writer's personal website on a parchment background with black, dark green, dark blue and dark red. A black cat leaps onto each button you press to move between the home, blog, samples, book and about pages. The home page has a stack of books as its menu and a MySpace-style MP3 player. Author portfolio, novelist homepage, five-page demo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Grenze+Gotisch:wght@500;600;700&display=swap">
+<style>
+:root{--skin:#dcc597;--pale:#efdfb8;--ink:#17120e;--green:#1c3a29;--blue:#1a2d50;--red:#6a1420;--soft:#4b3c28;--gilt:#d9b45a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:light;color:var(--ink);font:18px/1.6 Alegreya,Georgia,serif;overflow-x:clip;background-color:var(--skin);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .1 0 1.5 0 0 -.56'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .05 0 0 .5 0 -.17'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23a)'/%3E%3Crect width='700' height='700' filter='url(%23b)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:"Grenze Gotisch","Alegreya",serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,60px)}h2{font-size:clamp(28px,3.4vw,36px)}h3{font-size:24px}
+h1:focus{outline:none}p{margin:0 0 1em;max-width:64ch}a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.btn{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:6px 24px;border:0;background:var(--c,var(--ink));color:var(--pale);font-weight:500;text-decoration:none;cursor:pointer;border-radius:3px 12px 4px 10px}
+.btn:hover{background:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:var(--ink);color:var(--pale);font-size:15px;line-height:1.35}
+.note .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding-block:6px;justify-content:space-between}
+.modes{display:flex;align-items:center;gap:4px}
+.modes button{background:none;border:0;border-bottom:2px solid transparent;min-height:44px;padding:0 9px;cursor:pointer;color:var(--pale)}
+.modes button[aria-pressed=true]{border-color:var(--gilt);font-weight:700}
+.note :focus-visible,.desk :focus-visible,footer :focus-visible{outline-color:var(--gilt)}
+@media(hover:none){.modes{display:none}}
+header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 24px;border:0}
+header{border:0;position:relative;z-index:5}
+.brand{font:600 30px/1 "Grenze Gotisch",serif;text-decoration:none;padding:22px 0 12px;position:relative}
+nav{display:flex;gap:6px;padding-top:70px;border-bottom:0}
+nav a{position:relative;isolation:isolate;display:flex;justify-content:center;min-height:64px;padding:22px 16px 0;color:var(--pale);text-decoration:none;font-weight:500;line-height:1.2;white-space:nowrap}
+nav a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 11px),0 100%);transform-origin:top;transition:transform .2s}
+nav a:hover::before{transform:scaleY(1.1)}nav a[aria-current]::before{transform:scaleY(1.28)}
+nav a[aria-current]{font-weight:700}
+header .rule{height:4px;background:var(--ink);position:absolute;left:0;right:0;bottom:64px;z-index:-1}
+#mini{display:inline-flex;align-items:center;gap:8px;background:none;border:0;min-height:44px;padding:0;cursor:pointer;color:var(--pale);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){header .wrap{display:block}.brand{display:block;padding:14px 0 0}nav{padding-top:54px;gap:3px;justify-content:space-between}nav a{padding:22px 7px 0;font-size:16px;flex:1 1 auto}}
+</style>
+<div class="note"><div class="wrap">
+  <span>Mockup. The name, posts and stories are all made up.</span>
+  <button id="mini" hidden></button>
+  <div class="modes" role="group" aria-label="Cat behaviour"><span>The cat:</span>
+    <button data-mode="jump" aria-pressed="true">jumps</button><button data-mode="cursor" aria-pressed="false">is the cursor</button><button data-mode="both" aria-pressed="false">both</button></div>
+</div></div>
+<header><div class="wrap">
+  <a class="brand" href="#home" data-px=".5" data-s=".6">Nell Ashdown</a>
+  <nav aria-label="Main">
+    <a href="#home" data-s=".6" style="--c:var(--ink)">Home</a>
+    <a href="#blog" data-s=".6" style="--c:var(--green)">Blog</a>
+    <a href="#samples" data-s=".6" style="--c:var(--blue)">Samples</a>
+    <a href="#book" data-s=".6" style="--c:var(--red)">The book</a>
+    <a href="#about" data-s=".6" style="--c:var(--ink)">About</a>
+  </nav></div><div class="rule"></div>
+</header>
+
+<main>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 48px;align-items:end;padding-top:20px}
+.hero .say{align-self:center;padding-bottom:40px}
+.hero h1{font-size:clamp(58px,8.6vw,108px);line-height:.86;margin-bottom:24px}
+.hero p{font-size:21px;line-height:1.45;max-width:32ch}
+.stack{position:relative;padding-top:150px;display:flex;flex-direction:column;align-items:flex-end}
+.moon{position:absolute;width:min(64%,330px);aspect-ratio:1;right:4%;top:-14px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#0000 0 9%,#0000 9%),#f3e6c4;box-shadow:0 0 0 14px #f3e6c455,0 0 0 34px #f3e6c42e}
+.moon::before,.moon::after{content:"";position:absolute;border-radius:50%;background:#e3d0a2}
+.moon::before{width:17%;aspect-ratio:1;left:13%;top:32%;box-shadow:26px 62px 0 -5px #e3d0a2,14px -34px 0 -8px #e3d0a2}.moon::after{width:12%;aspect-ratio:1;right:17%;top:17%}
+.tome{position:relative;display:flex;align-items:center;justify-content:center;height:var(--h);width:var(--w);background:linear-gradient(#fff3,#fff0 22%,#0000 60%,#0007),var(--c);color:var(--pale);text-decoration:none;font:600 clamp(24px,2.7vw,32px)/1 "Grenze Gotisch",serif;border-radius:9px 5px 5px 9px/50% 8px 8px 50%}
+.tome::before,.tome::after{content:"";position:absolute;top:0;bottom:0;width:22px;border-inline:3px solid var(--gilt);background:linear-gradient(#fff4,#0000 30%,#0006)}
+.tome::before{left:9%}.tome::after{right:7%}
+.tome:hover{color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.desk{background:var(--green);color:var(--pale);border-top:12px solid #10251a;padding-block:44px 56px}
+.desk .wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:40px 64px}
+.latest{list-style:none;padding:0;margin:18px 0 0}.latest li{border-top:1px solid #efdfb84d;padding:14px 0}
+.latest a{position:relative;display:block;font:600 25px/1.15 "Grenze Gotisch",serif;text-decoration:none}.latest a:hover{text-decoration:underline}
+.latest p{margin:4px 0 0;font-size:17px;line-height:1.45}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-top:38px}.hero .say{padding-bottom:0}.hero h1{margin-bottom:14px}.hero h1 br{display:none}.hero p{font-size:19px}.stack{padding-top:104px}.moon{top:0;width:220px}.desk .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-page="home">
+  <div class="wrap hero">
+    <div class="say"><h1 tabindex="-1">Nell<br> Ashdown</h1>
+      <p>I write short stories, essays and one very slow novel, mostly at night and mostly with a cat on the keyboard.</p>
+      <a class="btn" href="#samples" data-s=".7" data-px=".8" style="--c:var(--red)">Read a story</a></div>
+    <div class="stack"><div class="moon"></div>
+      <a class="tome" id="top" href="#about" data-s="1.55" data-px=".76" style="--c:#221b16;--w:55%;--h:58px">About me</a>
+      <a class="tome" href="#blog" data-s="1" data-px=".1" style="--c:var(--green);--w:70%;--h:64px">Blog</a>
+      <a class="tome" href="#samples" data-s="1" data-px=".09" style="--c:var(--blue);--w:85%;--h:60px">Samples</a>
+      <a class="tome" href="#book" data-s="1" data-px=".08" style="--c:var(--red);--w:100%;--h:84px">The book</a>
+    </div>
+  </div>
+  <div class="desk"><div class="wrap">
+<style>
+.player{position:relative;font:14px/1.4 Verdana,Tahoma,Geneva,sans-serif;color:#e9dfc6;background:linear-gradient(#4a443c,#241f1a 12%,#15110d 60%,#0c0a08);border:2px solid #050403;outline:1px solid #6d6455;border-radius:10px;padding:12px;box-shadow:0 8px 0 #0f2218}
+.player h2{font:700 15px/1.2 Verdana,Tahoma,sans-serif;margin-bottom:10px}
+.lcd{background:#0b1a30;border:2px inset #3c4f70;border-radius:4px;padding:10px 12px;color:#bcd3f5;display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:2px 12px;align-items:end}
+.lcd b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq{grid-row:1/3;grid-column:2;display:flex;gap:3px;height:42px;align-items:flex-end}
+.eq i{flex:1;height:100%;background:repeating-linear-gradient(#c8323f 0 4px,#0b1a30 4px 6px);transform:scaleY(.08);transform-origin:bottom}
+.on .eq i{animation:eq var(--t) steps(6) infinite alternate}@keyframes eq{to{transform:scaleY(1)}}
+.keys{display:flex;align-items:center;gap:7px;margin:12px 0 4px}
+.keys button{width:46px;height:44px;border-radius:7px;border:1px solid #000;background:linear-gradient(#8b8170,#4c453a 48%,#332d25 50%,#51493d);cursor:pointer;display:grid;place-items:center;color:#fff}
+.keys button:active{background:#332d25}.keys #play{width:60px;background:linear-gradient(#b8404c,#7b1a26 48%,#560d17 50%,#84202c)}
+.keys svg{width:18px;height:18px;fill:currentColor}
+input[type=range]{accent-color:#c8323f;width:100%;height:32px;margin:0;cursor:pointer}
+.vol{flex:1;display:flex;align-items:center;gap:6px;font-size:13px}
+.list{list-style:none;margin:6px 0 10px;padding:0;border:1px solid #4a443c;border-radius:4px;background:#0c0a08}
+.list button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;align-items:center;padding:6px 10px;background:none;border:0;border-bottom:1px solid #2c2721;text-align:left;cursor:pointer}
+.list li:last-child button{border:0}.list button:hover{background:#241f1a}.list [aria-current]{background:#6a1420!important;color:#fff}
+.list span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.add{display:flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.add:focus-within{outline:3px solid var(--gilt)}.add input{position:absolute;opacity:0;width:1px;height:1px}
+#err{margin:0;color:#ffb9bf}
+</style>
+    <div class="player" id="player" data-s=".95" data-px=".82">
+      <h2>Nell's music</h2>
+      <div class="lcd"><b id="tname"></b><span id="time">0:00</span><div class="eq" aria-hidden="true"><i style="--t:.42s"></i><i style="--t:.31s"></i><i style="--t:.55s"></i><i style="--t:.37s"></i><i style="--t:.48s"></i><i style="--t:.33s"></i><i style="--t:.6s"></i></div></div>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the track" style="margin-top:8px">
+      <div class="keys"><button id="prev" aria-label="Previous track"><svg viewBox="0 0 18 18"><path d="M2 2h3v14H2zM17 2v14L6 9z"/></svg></button><button id="play" aria-label="Play"></button><button id="next" aria-label="Next track"><svg viewBox="0 0 18 18"><path d="M13 2h3v14h-3zM1 2v14l11-7z"/></svg></button>
+        <label class="vol">Vol<input type="range" id="vol" min="0" max="100" value="70"></label></div>
+      <ul class="list" id="list"></ul>
+      <label class="add">Try your own MP3<input type="file" id="own" accept="audio/*"></label>
+      <p id="err" role="status"></p>
+    </div>
+    <div><h2>Latest from the blog</h2><ul class="latest" id="latest"></ul></div>
+  </div></div>
+</section>
+
+<style>
+.page{padding-block:44px 76px}
+.lede{font-size:20px;color:var(--soft);margin-top:12px}
+.two{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px 64px;margin-top:34px;align-items:start}
+.pick{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--ink)}
+.pick button{position:relative;display:block;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--ink);padding:14px 12px;cursor:pointer}
+.pick b{display:block;font:600 23px/1.1 "Grenze Gotisch",serif}.pick span{font-size:16px;color:var(--soft)}
+.pick button:hover{background:#efdfb880}.pick [aria-current]{background:var(--c);color:var(--pale)}.pick [aria-current]:hover{background:var(--c)}.pick [aria-current] span{color:var(--pale)}
+.read{font-size:20px;line-height:1.62;position:relative}.read h2{margin-bottom:4px;color:var(--c);font-size:clamp(32px,4.4vw,46px)}
+.read .meta{color:var(--soft);font-size:17px;margin-bottom:22px}
+.cap{float:left;display:grid;place-items:center;width:92px;height:92px;margin:7px 16px 4px 0;background:var(--c);color:var(--pale);font:600 78px/1 "Grenze Gotisch",serif;outline:2px solid var(--gilt);outline-offset:-8px;padding-bottom:6px}
+.verse p{white-space:pre-line}.verse .cap{display:none}
+.paws{display:block;width:100%;height:64px;margin:6px 0 -20px;fill:var(--ink);opacity:.72}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.cap{width:72px;height:72px;font-size:60px}.read{font-size:19px}}
+</style>
+<section data-page="blog" style="--c:var(--green)" hidden><div class="wrap page">
+  <h1 tabindex="-1" style="color:var(--green)">Blog</h1>
+  <p class="lede">Notes on drafting, reading and being interrupted.</p>
+  <svg class="paws" id="paws" viewBox="0 0 900 64" preserveAspectRatio="xMinYMid slice" aria-hidden="true"></svg>
+  <div class="two"><ul class="pick" id="posts"></ul><article class="read" id="post"></article></div>
+</div></section>
+
+<section data-page="samples" style="--c:var(--blue)" hidden><div class="wrap page">
+  <h1 tabindex="-1" style="color:var(--blue)">Samples</h1>
+  <p class="lede">A story, a poem and an essay. Pick one and stay a while.</p>
+  <div class="two"><ul class="pick" id="pieces"></ul><article class="read" id="piece"></article></div>
+</div></section>
+
+<style>
+.novel{background:var(--red);color:var(--pale);padding-block:56px;margin-top:34px}
+.novel .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px 72px;align-items:center}
+.cover{width:100%;max-width:340px;height:auto;display:block;filter:drop-shadow(14px 16px 0 #3d0a11)}
+.novel p{font-size:20px}.novel h1{margin-bottom:20px}
+.sub{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;max-width:520px;align-items:end}
+.sub label{flex:1 1 230px}
+input[type=email],input[type=text],textarea{display:block;width:100%;min-height:48px;padding:10px 12px;background:#f3e6c4;color:var(--ink);border:2px solid var(--ink);border-radius:3px;margin-top:4px}
+.novel .btn{--c:var(--ink)}.novel .btn:hover{background:#000}.novel :focus-visible{outline-color:var(--gilt)}
+.said{min-height:1.6em;margin:10px 0 0;font-size:17px!important}
+.first{max-width:760px}
+</style>
+<section data-page="book" style="--c:var(--red)" hidden>
+  <div class="novel"><div class="wrap">
+    <svg class="cover" id="cover" viewBox="0 0 340 500" role="img" aria-label="Cover of The House with Nine Doors: nine closed doors, one ajar with a pair of cat eyes in the dark"></svg>
+    <div><h1 tabindex="-1">The House with Nine Doors</h1>
+      <p>Ines inherits a narrow house from an aunt nobody will talk about. It has one hallway, nine doors and eight rooms. The cat, who came with the house, always knows which door is the extra one. It is never the same door twice.</p>
+      <p>A novel about family secrets, bad plumbing and the things we keep shut. Still being written.</p>
+      <form class="sub" id="subform"><label for="subemail">Get one email when it's out<input type="email" id="subemail" required autocomplete="email" placeholder="you@example.com"></label><button class="btn">Tell me</button></form>
+      <p class="said" id="subsaid" role="status"></p></div>
+  </div></div>
+  <div class="wrap page"><article class="read first"><h2>How it starts</h2><p class="meta">From chapter one</p>
+    <p><span class="cap" aria-hidden="true">T</span><span aria-hidden="true">he</span><span style="position:absolute;clip-path:inset(50%)">The</span> solicitor gave her eight keys and an apology. There ought to be nine, he said, and turned the envelope upside down again, as though the last one might be shy.</p>
+    <p>"What does the ninth one open?" said Ines.</p>
+    <p>He looked at the floor plan. He counted along the hallway with the end of his pen, and then he counted back the other way, and got a different number.</p>
+    <p>"I should feed the cat first," he said, "if I were you."</p>
+  </article></div>
+</section>
+
+<style>
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:36px 72px;align-items:center}
+.bio p{font-size:20px}.bio h1{margin-bottom:22px}
+.cameo{width:100%;max-width:300px;margin-inline:auto;display:block}
+.contact{background:var(--blue);color:var(--pale);padding-block:52px 60px}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 72px}
+.contact form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}.contact form>*{grid-column:1/-1}.contact form>.h{grid-column:auto}
+.contact .btn{--c:var(--red);justify-self:start}.contact :focus-visible{outline-color:var(--gilt)}
+.contact h2{margin-bottom:14px}
+footer{background:var(--ink);color:var(--pale);padding-block:30px 40px;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}footer p{margin:0}
+@media(max-width:760px){.novel .wrap,.bio,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cover{max-width:240px}.cameo{max-width:220px;order:-1}}
+</style>
+<section data-page="about" hidden>
+  <div class="wrap page bio"><div><h1 tabindex="-1">About me</h1>
+    <p>I'm Nell. I write stories where something small goes missing and something larger turns up in its place.</p>
+    <p>I grew up over a hardware shop, which is why there are so many hinges in my work. These days I write at a kitchen table, in longhand first, then type it up when the cat moves.</p>
+    <p>When I'm not writing I'm mending things that weren't quite broken, or walking the long way home.</p></div>
+    <svg class="cameo" viewBox="0 0 300 370" role="img" aria-label="Oval frame with a silhouette, where the author photo will go">
+      <ellipse cx="150" cy="185" rx="146" ry="181" fill="#17120e"/><ellipse cx="150" cy="185" rx="136" ry="171" fill="none" stroke="#d9b45a" stroke-width="3"/><ellipse cx="150" cy="185" rx="124" ry="159" fill="#efdfb8"/>
+      <clipPath id="ov"><ellipse cx="150" cy="185" rx="124" ry="159"/></clipPath>
+      <g clip-path="url(#ov)" fill="#17120e"><path d="M98 78C118 52 172 50 192 82C200 95 199 108 198 118C199 128 210 141 214 149C215 154 206 156 204 158C203 163 206 166 203 169C205 173 202 176 200 178C201 190 194 197 174 195C168 196 166 204 168 220C174 240 230 250 256 300L260 360H20L34 290C52 256 96 248 106 224C110 206 104 192 96 178C70 160 74 104 98 78Z"/><circle cx="82" cy="98" r="33"/></g>
+      <path d="M118 216Q138 234 168 224" fill="none" stroke="#6a1420" stroke-width="7"/>
+    </svg></div>
+  <div class="contact"><div class="wrap"><div><h2>Say hello</h2><p>For readings, commissions, or to tell me about your cat.</p><p>Email: hello@example.com</p></div>
+    <form id="cform"><label class="h" for="cname">Your name<input type="text" id="cname" required autocomplete="name"></label><label class="h" for="cemail">Your email<input type="email" id="cemail" required autocomplete="email"></label><label for="cmsg">Message<textarea id="cmsg" rows="5" required></textarea></label><button class="btn">Send message</button><p class="said" id="csaid" role="status"></p></form></div></div>
+</section>
+</main>
+<footer><div class="wrap"><p>Nell Ashdown writes stories, essays and one slow novel.</p><p>hello@example.com</p></div></footer>
+
+<style>
+#cat{position:absolute;width:100px;height:100px;pointer-events:none;z-index:20;transform-origin:50% 100%;display:block}
+#cat svg{position:absolute;overflow:visible;left:0;bottom:0;width:100px;height:100px;transform-origin:50% 100%}
+#cat .leap,#cat.fly .sit{display:none}#cat.fly .leap{display:block}
+#cat .leap{width:150px;height:90px;left:-25px;bottom:0;transform-origin:50% 60%}
+#cat .tail{transform-origin:68px 92px;animation:tail 3.4s ease-in-out infinite}
+@keyframes tail{0%,55%,100%{transform:none}65%{transform:rotate(-16deg)}75%{transform:rotate(7deg)}85%{transform:rotate(-9deg)}}
+#cat .lids{animation:blink 5s infinite}@keyframes blink{0%,94%,100%{opacity:0}95.5%,98.5%{opacity:1}}
+#cat.squash .sit{transform:scale(1.14,.74)}#cat .sit{transition:transform .13s}
+#cat.bop .head{animation:bop .46s ease-in-out infinite alternate;transform-origin:50px 50px}@keyframes bop{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(3px)}}
+.nocat #cat{display:none}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+/* ---------- content ---------- */
+const posts=[
+ {t:'A cat walked across this manuscript',d:'18 December 2026',s:'Some scribe in Dubrovnik had a very bad afternoon.',p:['There is a fifteenth-century manuscript in the Dubrovnik archives with inky paw prints across an open page. Nobody planned them. A cat stepped in the ink, then on the work, and kept going.','I think about that scribe a lot. All those careful lines, and what people share centuries later is the interruption.','I have started leaving the interruptions in. Last week a delivery driver rang the bell in the middle of a funeral scene, so now somebody rings the bell in the middle of the funeral. It is the best thing on the page.']},
+ {t:'Chapter eleven is gone',d:'2 December 2026',s:'Six weeks of work, one keystroke, no regrets so far.',p:['I cut chapter eleven. All of it, including the paragraph about the swans that I had been reading aloud to anyone who stood still.','The trouble was that everyone in it was explaining themselves. They sat in a kitchen and took turns being clear. Real people wash up loudly instead.','I kept one sentence and put it in chapter four, where it looks as if it had always lived there.']},
+ {t:'Writing in the laundromat',d:'14 November 2026',s:'Thirty-eight minutes, no wifi, excellent dialogue.',p:['The machine at the end takes thirty-eight minutes, and that turns out to be exactly how long I can write before I start checking whether I am any good.','Also, people say wonderful things in laundromats. Today a man held up a single glove and told his daughter, very seriously, "This one we can still save."','I wrote four pages. I also shrank a jumper.']},
+ {t:'Where I find names',d:'27 October 2026',s:'Gravestones, credits and the backs of vans.',p:['I collect names from the slow part of film credits, from church floors, and from the sides of vans. Plumbers have the best surnames in the country.','The rule is that I never use a first name and a surname from the same place. They have to meet for the first time in my notebook.','Ines came from a bakery receipt. Her surname took me two more years.']}];
+const pieces=[
+ {t:'Lost Property',d:'Short story, opening',s:'An umbrella arrives, still wet.',p:["The umbrella came in on a Tuesday, still wet, though it hadn't rained since the ninth. Dolores wrote it up the way she wrote up everything. One umbrella, black, wooden handle, damp.","By Wednesday there was a puddle under the shelf. She put a bucket there and thought no more about it, because the lost property office was in a basement, and basements have their own opinions.","On Thursday she opened it. She only meant to air it out. It rained on her for eleven seconds, a soft grey rain that smelled of somewhere else, and in the sound of it, quite clearly, a man was asking whether anyone had seen his hat.","Dolores closed the umbrella. She looked along the shelf at the hats. There were forty-one of them.","\"Well,\" she said, to nobody she could see, \"you'll have to describe it.\""]},
+ {t:'What the Drawer Holds',d:'Poem',s:'An inventory, in three parts.',v:1,p:["Four keys to doors we do not have.\nA candle, bent. The good scissors,\nhiding from us again.","Batteries that might be dead\nand might be only resting.\nA birthday, in the form of string.","And under it all, your handwriting\non a jar lid: plum, September.\nI have not opened the plums."]},
+ {t:'In Praise of the Bad Cello',d:'Personal essay, opening',s:'Nine years of not improving.',p:["I have played the cello for nine years and I am not good at it. I want to be precise about this, because people rush to be kind. I have a teacher. I practise. I have been given every advantage, and I sound like a door in a haunted house.","It took me a long time to notice that this was the point. Everything else I do gets measured. Words have counts and drafts have deadlines, and even my walks have started to report back to me.","The cello reports to no one. For half an hour a day I make a large, sincere, unimproving noise, and the cat leaves the room with great dignity, and I am perfectly happy."]}];
+const pawPath='M0 6c-7 0-12 5-12 10 0 5 5 6 12 4 7 2 12 1 12-4C12 11 7 6 0 6zM-13-4a4 5.5 0 1 0 .1 0zM-5-12a4 6 0 1 0 .1 0zM5-12a4 6 0 1 0 .1 0zM13-4a4 5.5 0 1 0 .1 0z';
+$('#paws').innerHTML=Array.from({length:15},(_,i)=>`<path d="${pawPath}" transform="translate(${26+i*60} ${32+(i%2?14:-12)+Math.sin(i*.7)*5}) rotate(${84+Math.sin(i)*9}) scale(${i%2?.68:.74})" opacity="${(1-i*.055).toFixed(2)}"/>`).join('');
+$('#latest').innerHTML=posts.slice(0,3).map((p,i)=>`<li><a href="#blog" data-post="${i}" data-s=".7" data-px=".86">${p.t}</a><p>${p.s}</p></li>`).join('');
+function shelf(list,art,data,sel){
+  $(list).innerHTML=data.map((p,i)=>`<li><button data-i="${i}" data-s=".68" data-px=".86"${i===sel?' aria-current="true"':''}><b>${p.t}</b><span>${p.d}</span></button></li>`).join('');
+  open(list,art,data,sel);
+}
+function open(list,art,data,n){
+  $$(list+' button').forEach((b,i)=>i===n?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  const p=data[n];$(art).className='read'+(p.v?' verse':'');
+  $(art).innerHTML=`<h2>${p.t}</h2><p class="meta">${p.d}</p>`+p.p.map((x,i)=>i||p.v?`<p>${x}</p>`:`<p aria-label="${x.replace(/"/g,'&quot;')}"><span class="cap">${x[0]}</span>${x.slice(1)}</p>`).join('');
+}
+shelf('#posts','#post',posts,0);shelf('#pieces','#piece',pieces,0);
+
+/* ---------- book cover ---------- */
+$('#cover').innerHTML=`<rect width="340" height="500" fill="#1a2d50"/><rect width="16" height="500" fill="#101d36"/><rect x="28" y="14" width="298" height="472" fill="none" stroke="#d9b45a" stroke-width="2"/>
+<g fill="#efdfb8" font-family="'Grenze Gotisch',serif" font-weight="600" text-anchor="middle"><text x="177" y="62" font-size="40">The House with</text><text x="177" y="104" font-size="48">Nine Doors</text><text x="177" y="470" font-size="25">Nell Ashdown</text></g>`+
+Array.from({length:9},(_,i)=>{const x=54+i%3*88,y=126+(i/3|0)*106,c=['#6a1420','#1c3a29','#0f0c0a','#1c3a29','#0f0c0a','#6a1420','#6a1420','#1c3a29','#6a1420'][i],a=`M${x} ${y+92}V${y+34}a35 34 0 0 1 70 0v58z`;
+return `<path d="${a}" fill="#efdfb8" stroke="#efdfb8" stroke-width="8"/>`+(i===4?`<path d="${a}" fill="#0f0c0a"/><path d="M${x} ${y+92}V${y+34}a35 34 0 0 1 14-28l10 14v82z" fill="#6a1420"/><g fill="#d9b45a"><ellipse cx="${x+39}" cy="${y+62}" rx="6" ry="7.5"/><ellipse cx="${x+57}" cy="${y+62}" rx="6" ry="7.5"/></g><g fill="#0f0c0a"><ellipse cx="${x+39}" cy="${y+62}" rx="1.6" ry="6"/><ellipse cx="${x+57}" cy="${y+62}" rx="1.6" ry="6"/></g>`
+:`<path d="${a}" fill="${c}"/><path d="M${x+10} ${y+46}h22v-34a26 26 0 0 0-22 24zM${x+38} ${y+46}h22v-10a26 26 0 0 0-22-24zM${x+10} ${y+54}h22v30h-22zM${x+38} ${y+54}h22v30h-22z" fill="#fff" fill-opacity=".1"/><circle cx="${x+61}" cy="${y+52}" r="3" fill="#d9b45a"/>`)}).join('');
+
+/* ---------- the cat ---------- */
+const S='#efdfb8',K='#0d0a08';
+// each shape: [path, stroke width]; drawn once wide in parchment for the cut-out edge, then in ink
+const cut=a=>a.map(([d,w,f])=>`<path d="${d}" fill="${f?'none':S}" stroke="${S}" stroke-width="${w+5}"/>`).join('')+a.map(([d,w,f])=>`<path d="${d}" fill="${f?'none':K}" stroke="${K}" stroke-width="${w}"/>`).join('');
+const cat=document.createElement('span');cat.id='cat';cat.setAttribute('aria-hidden','true');
+cat.innerHTML=`<svg class="sit" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round"><g class="tail">${cut([['M66 93C88 97 95 104 91 117C88 128 97 133 102 126',8,1]])}</g>
+${cut([['M41 46C33 58 25 74 27 91C28 98 34 99 40 99H62C72 99 76 95 75 88C74 72 66 56 59 46Z',1],['M43 96a6 3 0 1 0 .1 0zM57 96a6 3 0 1 0 .1 0z',1]])}<path d="M44 74Q45 86 43 95M57 74Q56 86 57 95M50 80V97" fill="none" stroke="#453a2e" stroke-width="1.3"/>
+<g class="head">${cut([['M29 32L28 6Q38 10 44 17Q50 15.500 56 17Q62 10 72 6L71 32C73 44 62 51 50 51C38 51 27 44 29 32Z',1]])}<path d="M32 21L31.500 12Q36 14 39 18ZM68 21L68.500 12Q64 14 61 18Z" fill="#6a1420"/>
+<path d="M34.500 33Q41 26 46.500 35Q39.500 39.500 34.500 33ZM65.500 33Q59 26 53.500 35Q60.500 39.500 65.500 33Z" fill="#e6bd4c"/><path d="M40.700 29.600v7M59.300 29.600v7" stroke="${K}" stroke-width="2.4"/><path class="lids" d="M33.500 33Q41 24 47.500 35.500Q39.500 41 33.500 33ZM66.500 33Q59 24 52.500 35.500Q60.500 41 66.500 33Z" fill="${K}"/><path d="M48 40h4l-2 2.500z" fill="#a8505a"/><path d="M34 41L18 39M34 43.500L19 46M66 41L82 39M66 43.500L81 46" stroke="#17120e" stroke-width=".9"/></g></svg>
+<svg class="leap" viewBox="0 0 150 90" stroke-linecap="round" stroke-linejoin="round">${cut([['M34 50C18 42 14 26 0 24',7,1],['M40 57L20 66L6 80M46 58L28 72L18 86',9,1],['M102 50L122 58L141 55M98 53L116 66L134 68',8,1],['M32 52C42 34 82 27 106 38C114 46 106 58 90 58C70 56 58 66 44 65C34 64 28 60 32 52Z',1],['M106 34L104 14L115 21Q121 19 126 22L135 15L134 32C138 40 130 47 120 46C111 46 105 41 106 34Z',1]])}<path d="M124 32Q129 27 132 32Q128 37 124 32Z" fill="#e6bd4c"/><path d="M128.500 29.500v5" stroke="${K}" stroke-width="1.800"/></svg>`;
+let perch=null,at={x:0,y:0,s:1},run=0,mode='jump';
+const size=el=>+(el.dataset.s||.7)*(innerWidth<761&&+el.dataset.s>.7?.68:1);
+const spot=el=>{const r=el.getBoundingClientRect();return{x:r.left+scrollX+r.width*+(el.dataset.px||.5),y:r.top+scrollY,s:size(el)}};
+const put=()=>cat.style.transform=`translate(${at.x-50}px,${at.y-100}px) scale(${at.s})`;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function rest(el){perch=el;at=spot(el);el.append(cat);cat.style.cssText=`left:${+(el.dataset.px||.5)*100}%;bottom:100%;top:auto;margin-left:-50px;margin-bottom:-1px;transform:scale(${at.s})`}
+async function jump(el){
+  const me=++run;
+  if(mode==='cursor'||!el||!el.offsetParent)return true;
+  if(perch===el)return true;
+  if(perch&&perch.offsetParent)at=spot(perch);
+  if(calm.matches){rest(el);return true}
+  cat.classList.add('squash');
+  if(perch)await wait(90);
+  if(me!==run)return false;
+  const to=spot(el);at.y=Math.max(scrollY+20,Math.min(at.y,scrollY+innerHeight+60));
+  const a={...at},dist=Math.hypot(to.x-a.x,to.y-a.y),T=Math.max(300,Math.min(560,240+dist*.42)),H=45+Math.min(130,dist*.2);
+  perch=null;document.body.append(cat);cat.style.cssText='left:0;top:0';cat.classList.remove('squash');cat.classList.add('fly');
+  const leap=cat.querySelector('.leap'),dir=to.x<a.x?-1:1,t0=performance.now();
+  const ok=await new Promise(done=>{(function step(now){
+    if(me!==run)return done(false);
+    const t=Math.min(1,Math.max(0,(now-t0)/T));
+    at={x:a.x+(to.x-a.x)*t,y:a.y+(to.y-a.y)*t-4*H*t*(1-t),s:a.s+(to.s-a.s)*t};put();
+    const ang=Math.atan2((to.y-a.y)-4*H*(1-2*t),Math.abs(to.x-a.x)+60)*180/Math.PI;
+    leap.style.transform=`scaleX(${dir}) rotate(${Math.max(-55,Math.min(55,ang))}deg)`;
+    t<1?requestAnimationFrame(step):done(true)})(t0)});
+  if(!ok)return false;
+  cat.classList.remove('fly');cat.classList.add('squash');rest(el);
+  setTimeout(()=>cat.classList.remove('squash'),110);await wait(120);
+  return me===run;
+}
+
+/* ---------- moving between pages ---------- */
+const pages=$$('[data-page]').map(s=>s.dataset.page);let cur='home';
+const tab=p=>$(`nav a[href="#${p}"]`);
+function show(p){
+  if(perch&&perch.offsetParent)at=spot(perch);
+  cur=p;$$('[data-page]').forEach(s=>s.hidden=s.dataset.page!==p);
+  $$('nav a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('.brand').style.visibility=p==='home'?'hidden':'';
+  scrollTo(0,0);mini();
+}
+async function settle(p){if(await jump(tab(p))&&p==='home'&&cur==='home'){if(mode!=='cursor'&&!calm.matches)await wait(140);if(cur==='home'&&perch===tab(p))jump($('#top'))}}
+async function go(p,el,then){
+  if(!await jump(el))return;
+  if(p!==cur){show(p);if(location.hash.slice(1)!==p)location.hash=p;$(`[data-page="${p}"] h1`).focus({preventScroll:true})}
+  then?.();await settle(p);
+}
+document.addEventListener('click',e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const a=e.target.closest('a[href^="#"]');
+  if(a){e.preventDefault();const n=a.dataset.post;go(a.getAttribute('href').slice(1),a,n&&(()=>open('#posts','#post',posts,+n)))}
+});
+for(const [l,a,d] of [['#posts','#post',posts],['#pieces','#piece',pieces]])$(l).addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const ok=await jump(b);if(!ok)return;open(l,a,d,+b.dataset.i);
+  if(innerWidth<761)$(a).scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})});
+addEventListener('hashchange',()=>{const p=location.hash.slice(1)||'home';if(p!==cur&&pages.includes(p)){show(p);settle(p)}});
+
+/* ---------- cat as the cursor ---------- */
+const enc=s=>`url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+const face=`<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="24 2 52 52"><path d="M29 32L28 6Q38 10 44 17Q50 15 56 17Q62 10 72 6L71 32C73 44 62 51 50 51C38 51 27 44 29 32Z" fill="${K}" stroke="${S}" stroke-width="2.500"/>`;
+const style=document.createElement('style');
+style.textContent=`.catcur,.catcur *{cursor:${enc(face+`<path d="M34 33Q41 26 47 35Q39 40 34 33ZM66 33Q59 26 53 35Q61 40 66 33Z" fill="#e6bd4c"/><path d="M41 30v6M59 30v6" stroke="${K}" stroke-width="2.500"/></svg>`)} 4 4,auto!important}
+.catcur :is(a,button,label,input[type=range]),.catcur :is(a,button,label) *{cursor:${enc(face+`<path d="M34 36Q40 28 46 36M54 36Q60 28 66 36" fill="none" stroke="#e6bd4c" stroke-width="3" stroke-linecap="round"/></svg>`)} 4 4,pointer!important}`;
+document.head.append(style);
+$('.modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.mode;
+  $$('.modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.documentElement.classList.toggle('catcur',mode!=='jump');document.documentElement.classList.toggle('nocat',mode==='cursor');
+  if(mode!=='cursor'&&!perch?.offsetParent)settle(cur)});
+
+/* ---------- music ---------- */
+const tracks=[{n:'Moth Waltz',f:'moth-waltz.mp3',l:'0:44'},{n:'Nine Lives',f:'nine-lives.mp3',l:'0:48'},{n:'Rain on the Skylight',f:'rain-on-the-skylight.mp3',l:'0:42'}];
+const au=new Audio();au.preload='metadata';let n=0;au.volume=.7;
+const mm=s=>isFinite(s)?`${s/60|0}:${String(s%60|0).padStart(2,'0')}`:'0:00';
+const icon={play:'<svg viewBox="0 0 18 18"><path d="M3 1v16l14-8z"/></svg>',pause:'<svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>'};
+function mini(){const m=$('#mini');m.hidden=au.paused||cur==='home';m.textContent=`Pause “${tracks[n].n}”`}
+function draw(){
+  const on=!au.paused;$('#player').classList.toggle('on',on);cat.classList.toggle('bop',on);
+  $('#play').innerHTML=on?icon.pause:icon.play;$('#play').setAttribute('aria-label',on?'Pause':'Play');$('#tname').textContent=tracks[n].n;
+  $('#list').replaceChildren(...tracks.map((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.dataset.i=i;if(i===n)b.setAttribute('aria-current','true');for(const x of[t.n,t.l]){const s=document.createElement('span');s.textContent=x;b.append(s)}li.append(b);return li}));mini();
+}
+function load(i){n=(i+tracks.length)%tracks.length;au.src=tracks[n].f;$('#seek').value=0;$('#time').textContent='0:00';draw()}
+async function play(){$('#err').textContent='';if(cur==='home')jump($('#player'));try{await au.play()}catch(e){if(e.name!=='AbortError')$('#err').textContent="That track wouldn't play. Try another one, or a different MP3."}}
+load(0);
+$('#play').onclick=()=>au.paused?play():au.pause();$('#mini').onclick=()=>au.pause();
+$('#next').onclick=()=>{load(n+1);play()};$('#prev').onclick=()=>{load(n-1);play()};
+$('#list').onclick=e=>{const b=e.target.closest('button');if(b){load(+b.dataset.i);play()}};
+$('#vol').oninput=e=>au.volume=e.target.value/100;
+$('#seek').oninput=e=>{if(isFinite(au.duration))au.currentTime=au.duration*e.target.value/1000};
+$('#own').onchange=e=>{const f=e.target.files[0];if(!f)return;tracks.push({n:f.name.replace(/\.\w+$/,''),f:URL.createObjectURL(f),l:'yours'});load(tracks.length-1);play();e.target.value=''};
+au.onplay=au.onpause=draw;au.onended=()=>{load(n+1);play()};
+au.ontimeupdate=()=>{$('#time').textContent=`${mm(au.currentTime)} / ${mm(au.duration)}`;if(document.activeElement!==$('#seek')||!au.paused)$('#seek').value=au.duration?au.currentTime/au.duration*1000:0};
+
+/* ---------- forms (mockup only) ---------- */
+for(const [f,s] of [['#subform','#subsaid'],['#cform','#csaid']])$(f).addEventListener('submit',e=>{e.preventDefault();e.target.reset();$(s).textContent="This is a mockup, so nothing was sent. On the real site it would be."});
+
+/* ---------- start ---------- */
+const first=pages.includes(location.hash.slice(1))?location.hash.slice(1):'home';show(first);rest(first==='home'?$('#top'):tab(first));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
